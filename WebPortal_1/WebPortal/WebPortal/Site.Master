@@ -1,0 +1,264 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebPortal.Site" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Barangay Pulo - <asp:ContentPlaceHolder ID="titleContent" runat="server" /></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f8f8;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            padding-bottom: 30px;
+        }
+
+        .header-space {
+            height: 70px; 
+            width: 100%;
+        }
+        
+        .home-link-banner {
+            background: linear-gradient(135deg, #ff4e4e 0%, #b22222 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+        
+        .banner-logo {
+            height: 200px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .banner-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: none;
+            white-space: nowrap; 
+        }
+        
+        .banner-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.3px;
+        }
+        
+        .nav-button:hover {
+            background: rgba(255,255,255,0.2); 
+        }
+
+        .footer-logo-container {
+            text-align: center;
+            margin-bottom: -100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-main-logo {
+            height: 200px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #ff4e4e 0%, #b22222 100%);
+            color: white;
+            text-align: center;
+            padding: 110px 0 40px 0;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer h2 {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .footer-button {
+            margin: 25px 0;
+        }
+
+        .footer-action-button {
+            background: white;
+            color: #b22222;
+            border: none;
+            padding: 12px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-action-button:hover {
+            background: #f0f0f0;
+            transform: scale(1.05); 
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+
+        .footer-location, .footer-contact {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header-space {
+                height: 50px; 
+            }
+            
+            .home-link-banner {
+                height: auto;
+                padding: 15px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .banner-left {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .banner-title {
+                white-space: normal; 
+                font-size: 16px;
+            }
+            
+            .banner-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .banner-logo {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="main-content">
+            <div class="header-space"></div>
+
+            <div class="home-link-banner">
+                <div class="banner-left">
+                    <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logo.png" CssClass="banner-logo" />
+                    <span class="banner-title">Barangay Pulo Document and Services Web Portal</span>
+                </div>
+                
+                <div class="banner-buttons">
+                    <asp:Button ID="btnHome" runat="server" Text="HOME" CssClass="nav-button" PostBackUrl="~/Default.aspx" />
+                    <asp:Button ID="btnAbout" runat="server" Text="ABOUT" CssClass="nav-button" PostBackUrl="~/About.aspx" />
+                    <asp:Button ID="btnServices" runat="server" Text="SERVICES" CssClass="nav-button" PostBackUrl="~/Services.aspx" />
+                    
+                    <!-- staff buttons pero lalabas lang kapag naka-login -->
+                    <asp:Button ID="btnStaffPublish" runat="server" Text="PUBLISH" CssClass="nav-button" 
+                        PostBackUrl="~/StaffHome.aspx" Visible="false" />
+                    <asp:Button ID="btnPendingRequests" runat="server" Text="PENDING" CssClass="nav-button" 
+                        PostBackUrl="~/PendingRequests.aspx" Visible="false" />
+                    
+                    <asp:Button ID="btnStaffProfile" runat="server" Text="PROFILE" CssClass="nav-button" 
+                        PostBackUrl="~/StaffProfile.aspx" Visible="false" />
+                </div>
+            </div>
+
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- logo sa footer -->
+        <div class="footer-logo-container">
+            <asp:Image ID="imgFooterMainLogo" runat="server" ImageUrl="~/Images/logo.png" CssClass="footer-main-logo" />
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">                
+                <h2>Barangay Pulo Document and Services Web Portal</h2>
+                
+                <div class="footer-button">
+                    <asp:Button ID="btnFooterAction" runat="server" Text="EMPLOYEE LOGIN" CssClass="footer-action-button" 
+                        PostBackUrl="~/StaffAccount.aspx" OnClick="btnFooterAction_Click" />
+                </div>
+                
+                <!-- horizontal footer -->
+                <div class="footer-info">
+                    <div class="footer-location">
+                        Barangay Pulo, Cabuyao, Laguna 4025
+                    </div>
+                    <div class="footer-contact">
+                        0922 677 8008 / 0948 722 7121 · barangay.pulo@example.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
